@@ -271,11 +271,9 @@ const NAMES=['ВЫ','ПРОХОР','УЛИТА','ЖЕМЧУГ'];
 const FULL=['Барин','Трактирщик Прохор','Барыня Улита','Цыган Жемчуг'];
 const TURN_MS=25000;
 const CARD_FONT='"Playfair Display",Georgia,serif';
-/* палитра иллюстрации */
 const OUT='#2a2018',GOLD='#e8b64c',GOLDD='#a97b18',GOLDL='#ffe08a';
 const SKIN='#f2cfa5',SKIND='#d9a877',ERM='#f7f1e3';
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
-/* векторные масти */
 function drawSuit(x,cx,cy,s,type,color){
  x.save();x.fillStyle=color;x.beginPath();
  if(type===1){x.moveTo(cx,cy+0.42*s);
@@ -298,13 +296,11 @@ const PIPS={6:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],7:[[0,0],[1,0],[0,1],[1,1],[
 8:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2],[.5,.5],[.5,1.5]],
 9:[[0,0],[1,0],[0,.66],[1,.66],[0,1.33],[1,1.33],[0,2],[1,2],[.5,1]],
 10:[[0,0],[1,0],[0,.66],[1,.66],[0,1.33],[1,1.33],[0,2],[1,2],[.5,.33],[.5,1.66]]};
-/* фигурная карта: полнофигурный портрет в классическом стиле */
 function drawCourt(x,W,H,rank,red,suit){
  const cx=W/2, lw=Math.max(1.6,W*0.011);
  const robe=red?'#2f6fb3':'#b8352f', robeD=red?'#1d4a7a':'#7d1f1c';
  const accent=red?'#c0263a':'#2456a8', accent2=red?'#2456a8':'#c0263a';
  const fp=(fill,sw,st)=>{x.fillStyle=fill;x.fill();x.strokeStyle=st||OUT;x.lineWidth=sw||lw;x.stroke();};
- /* мантия */
  x.beginPath();
  x.moveTo(cx-72,H-30);
  x.bezierCurveTo(cx-64,H-96,cx-52,H-160,cx-44,H-196);
@@ -313,37 +309,30 @@ function drawCourt(x,W,H,rank,red,suit){
  x.quadraticCurveTo(cx+24,H-210,cx+44,H-196);
  x.bezierCurveTo(cx+52,H-160,cx+64,H-96,cx+72,H-30);
  x.closePath(); fp(robe,lw*1.2);
- /* золотой край мантии */
  x.beginPath();x.moveTo(cx-70,H-32);x.bezierCurveTo(cx-62,H-96,cx-50,H-158,cx-42,H-194);
  x.strokeStyle=OUT;x.lineWidth=lw*4.4;x.stroke();
  x.strokeStyle=GOLD;x.lineWidth=lw*2.6;x.stroke();
  x.beginPath();x.moveTo(cx+70,H-32);x.bezierCurveTo(cx+62,H-96,cx+50,H-158,cx+42,H-194);
  x.strokeStyle=OUT;x.lineWidth=lw*4.4;x.stroke();
  x.strokeStyle=GOLD;x.lineWidth=lw*2.6;x.stroke();
- /* внутренняя одежда (горностай) */
  x.beginPath();x.moveTo(cx-22,H-208);x.lineTo(cx-32,H-30);x.lineTo(cx+32,H-30);x.lineTo(cx+22,H-208);x.closePath();
  fp(ERM,lw);
  x.fillStyle='rgba(40,30,20,.75)';
  for(let ry=H-58;ry>H-200;ry-=26){for(let rx=-1;rx<=1;rx++){
    x.beginPath();x.ellipse(cx+rx*16+(ry%52<26?4:-4),ry,2.2,4.4,0,0,6.2832);x.fill();}}
- /* узор масти на мантии */
  drawSuit(x,cx-52,H-92,W*0.075,suit,GOLDL);
  drawSuit(x,cx+52,H-92,W*0.075,suit,GOLDL);
  drawSuit(x,cx-58,H-150,W*0.06,suit,GOLDL);
  drawSuit(x,cx+58,H-150,W*0.06,suit,GOLDL);
- /* цепь */
  x.beginPath();x.moveTo(cx-36,H-186);x.quadraticCurveTo(cx,H-160,cx+36,H-186);
  x.strokeStyle=OUT;x.lineWidth=lw*4.2;x.stroke();
  x.strokeStyle=GOLD;x.lineWidth=lw*2.4;x.stroke();
  x.beginPath();x.arc(cx,H-168,W*0.045,0,6.2832);fp(GOLD,lw);
  x.beginPath();x.arc(cx,H-168,W*0.022,0,6.2832);fp(accent,lw*0.8,GOLDD);
- /* воротник-крыж */
  for(let i=-3;i<=3;i++){x.beginPath();x.arc(cx+i*11,H-210,8,0,6.2832);fp(ERM,lw*0.8);}
- /* шея и голова */
  x.beginPath();x.rect(cx-9,H-226,18,20);fp(SKIN,lw*0.9);
  x.beginPath();x.ellipse(cx,H-238,W*0.088,W*0.104,0,0,6.2832);fp(SKIN,lw);
  const hy=H-238;
- /* волосы / борода по рангу */
  if(rank===13){
   x.beginPath();x.moveTo(cx-20,hy-4);x.quadraticCurveTo(cx-30,hy+22,cx-24,hy+44);
   x.quadraticCurveTo(cx-12,hy+56,cx,hy+58);x.quadraticCurveTo(cx+12,hy+56,cx+24,hy+44);
@@ -363,7 +352,6 @@ function drawCourt(x,W,H,rank,red,suit){
   x.beginPath();x.moveTo(cx-18,hy-10);x.quadraticCurveTo(cx-24,hy+8,cx-16,hy+16);x.quadraticCurveTo(cx-10,hy+6,cx-12,hy-6);x.closePath();fp('#5a3a1a',lw*0.9);
   x.beginPath();x.moveTo(cx+18,hy-10);x.quadraticCurveTo(cx+24,hy+8,cx+16,hy+16);x.quadraticCurveTo(cx+10,hy+6,cx+12,hy-6);x.closePath();fp('#5a3a1a',lw*0.9);
  }
- /* лицо */
  x.fillStyle='#fff';
  x.beginPath();x.ellipse(cx-8,hy-3,4.2,3,0,0,6.2832);x.fill();
  x.beginPath();x.ellipse(cx+8,hy-3,4.2,3,0,0,6.2832);x.fill();
@@ -379,7 +367,6 @@ function drawCourt(x,W,H,rank,red,suit){
  else{x.strokeStyle='#8a4a3a';x.lineWidth=lw*0.8;x.beginPath();x.moveTo(cx-5,hy+9);x.quadraticCurveTo(cx,hy+12,cx+5,hy+9);x.stroke();}
  x.fillStyle='rgba(217,168,119,.5)';
  x.beginPath();x.arc(cx-13,hy+4,4,0,6.2832);x.arc(cx+13,hy+4,4,0,6.2832);x.fill();
- /* корона / головной убор */
  if(rank===13){
   const by=hy-24;
   x.beginPath();x.rect(cx-26,by,52,13);fp(GOLD,lw);
@@ -404,7 +391,6 @@ function drawCourt(x,W,H,rank,red,suit){
   x.beginPath();x.moveTo(cx+18,by+2);x.quadraticCurveTo(cx+40,by-16,cx+46,by-34);x.quadraticCurveTo(cx+34,by-14,cx+16,by-2);x.closePath();fp(ERM,lw*0.8);
   x.strokeStyle=GOLDD;x.lineWidth=lw*0.6;x.beginPath();x.moveTo(cx+20,by);x.quadraticCurveTo(cx+36,by-14,cx+43,by-30);x.stroke();
  }
- /* атрибут и рука */
  if(rank===13){
   const ox=cx-52,oy=H-118;
   x.beginPath();x.rect(ox-3,oy-26,6,16);fp(GOLD,lw*0.8);
@@ -441,7 +427,6 @@ function drawCourt(x,W,H,rank,red,suit){
   x.beginPath();x.rect(sx-14,H-134,26,12);fp(robeD,lw*0.8);
   x.beginPath();x.rect(sx-14,H-134,26,4);fp(GOLD,lw*0.6);
  }
- /* эмблема масти на груди */
  drawSuit(x,cx,H-120,W*0.07,suit,accent);
 }
 function faceURL(card){
@@ -451,10 +436,6 @@ function faceURL(card){
  x.fillStyle=g;x.fillRect(0,0,W,H);
  for(let i=0;i<260;i++){x.fillStyle='rgba(120,100,70,'+(Math.random()*.03)+')';x.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);}
  const accent=RED(card.s)?'#c0263a':'#1b2430';
- /* тонкая внутренняя рамка как у классических карт */
- x.strokeStyle='rgba(40,30,20,.55)';x.lineWidth=1.8;rr(x,9,9,W-18,H-18,14);x.stroke();
- x.strokeStyle='rgba(40,30,20,.18)';x.lineWidth=1;rr(x,14,14,W-28,H-28,11);x.stroke();
- /* угловой индекс */
  function corner(){
   x.fillStyle=accent;x.textAlign='center';x.textBaseline='alphabetic';
   x.font='900 '+(RL[card.r].length>1?40:46)+'px '+CARD_FONT;
@@ -547,7 +528,6 @@ function buildTextures(){
  document.querySelectorAll('.seatBtn .fans').forEach(f=>{
  let h='';for(let k=0;k<3;k++)h+='<i style="background-image:url('+BACK+')"></i>';f.innerHTML=h;});
 }
-/* логика */
 function rngF(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function buildDeck(){const d=[];let id=0;for(let s=0;s<4;s++)for(const r of RK)d.push({id:id++,s:s,r:r});return d;}
 function shuffle(a,r){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=x[i];x[i]=x[j];x[j]=t;}return x;}
@@ -704,7 +684,6 @@ function resolveTake(G){
 function cardCount(G){let n=G.deck.length+G.discard.length;
  for(let p=0;p<G.N;p++)n+=G.players[p].hand.length;
  for(const t of G.table)n+=t.d?2:1;return n;}
-/* ИИ */
 function cost(c,tr){return c.r+(c.s===tr?26:0);}
 function decide(G,p){
  const ph=G.phase;
@@ -758,7 +737,6 @@ function decide(G,p){
  }
  return{t:'pass'};
 }
-/* звук */
 const SND={ctx:null,on:true,bl:new Set(),
 init(){if(this.ctx)return;try{const A=window.AudioContext||window.webkitAudioContext;if(A)this.ctx=new A();}catch(e){}},
 unlock(){this.init();if(this.ctx&&this.ctx.state==='suspended'&&!this.bl.size)this.ctx.resume().catch(()=>{});},
@@ -792,29 +770,120 @@ click(){this.tone(720,.035,'square',.06);},
 err(){this.tone(150,.15,'sawtooth',.09);},
 hint(){this.tone(1180,.09,'sine',.09);this.tone(1560,.12,'sine',.08,.07);}};
 function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-/* SDK Пикабу */
-let sdk=null,sentS=false,adLock=false,rwB=false,lastFull=0;
-function loadSDK(){return new Promise(res=>{let d=false;const f=v=>{if(!d){d=true;res(v);}};
-try{const s=document.createElement('script');s.src='https://games.pikabu.ru/sdk/sdk.js';s.async=true;
-s.onload=async()=>{try{if(typeof PkbSDK==='undefined'){f(false);return;}sdk=await PkbSDK.init();f(true);}catch(e){sdk=null;f(false);}};
-s.onerror=()=>f(false);document.body.appendChild(s);}catch(e){f(false);}
-setTimeout(()=>f(false),6000);});}
-function ns(){if(sdk&&!sentS){sentS=true;try{sdk.gameStarted();}catch(e){}}}
-function rvOK(){return !!(sdk&&sdk.ads&&sdk.ads.rewarded&&sdk.ads.rewarded.isSupported);}
-async function fullAd(){if(!sdk||!sdk.ads||!sdk.ads.fullscreen||!sdk.ads.fullscreen.isSupported)return;
-const t=Date.now();if(t-lastFull<180000)return;
-try{if(!(await sdk.ads.fullscreen.canShow()))return;lastFull=t;adLock=true;SND.block('ad',true);
-await sdk.ads.fullscreen.show();}catch(e){}finally{adLock=false;SND.block('ad',false);}}
-async function rewardAd(fn){if(rwB||adLock)return;if(!rvOK()){toast('Реклама недоступна');return;}
-rwB=true;try{if(!(await sdk.ads.rewarded.canShow())){toast('Реклама сейчас недоступна');return;}
-adLock=true;SND.block('ad',true);const r=await sdk.ads.rewarded.show();
-if(r&&r.reward===true)fn();else if(r&&r.rendered===false)toast('Реклама недоступна');else toast('Досмотри ролик до конца');
-}catch(e){toast('Реклама недоступна');}finally{adLock=false;SND.block('ad',false);rwB=false;}}
-function adCoins(){rewardAd(()=>{coins+=200;saveMeta();SND.coin();toast('+200 монет 🪙');renderStats();renderHUD();});}
-/* состояние */
+
+/* ★★★ SDK: Яндекс + Пикабу с таймаутами ★★★ */
+let ysdk=null, pksdk=null, pkReady=false, adLock=false, adLockSince=0, rwB=false, lastFull=0, PLATFORM='none';
+function detectPlatform(){
+  var h=''; try{h=location.hostname||'';}catch(e){}
+  if(h.indexOf('pikabu.ru')>=0) return 'pikabu';
+  if(h.indexOf('yandex.')>=0) return 'yandex';
+  var t=''; try{t=window.top.location.hostname||'';}catch(e){}
+  if(t){if(t.indexOf('pikabu.ru')>=0) return 'pikabu'; if(t.indexOf('yandex.')>=0) return 'yandex';}
+  var r=''; try{r=document.referrer||'';}catch(e){}
+  if(r.indexOf('pikabu.ru')>=0) return 'pikabu';
+  if(r.indexOf('yandex.')>=0) return 'yandex';
+  return 'none';
+}
+function setAdLock(v){
+  adLock=v; adLockSince=v?Date.now():0;
+  if(SND.ctx){if(v) SND.ctx.suspend().catch(()=>{}); else if(SND.on) SND.ctx.resume().catch(()=>{});}
+}
+function withTimeout(p,ms){return Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(()=>r(null),ms))]);}
+function loadYandex(){
+  return new Promise(res=>{
+    let done=false; function fin(v){if(!done){done=true;res(v);}}
+    try{
+      const s=document.createElement('script'); s.src='https://yandex.ru/games/sdk/v2'; s.async=true;
+      s.onload=()=>{if(!window.YaGames){fin(false);return;} window.YaGames.init().then(k=>{ysdk=k;fin(true);}).catch(()=>fin(false));};
+      s.onerror=()=>fin(false); document.body.appendChild(s);
+    }catch(e){fin(false);}
+    setTimeout(()=>fin(false),6000);
+  });
+}
+function loadPikabu(){
+  return new Promise(res=>{
+    let done=false; function fin(v){if(!done){done=true;res(v);}}
+    try{
+      const s=document.createElement('script'); s.src='https://games.pikabu.ru/sdk/sdk.js'; s.async=true;
+      s.onload=()=>{if(typeof PkbSDK==='undefined'){fin(false);return;} PkbSDK.init().then(k=>{pksdk=k;pkReady=true;fin(true);}).catch(()=>fin(false));};
+      s.onerror=()=>fin(false); document.body.appendChild(s);
+    }catch(e){fin(false);}
+    setTimeout(()=>fin(false),6000);
+  });
+}
+function platformReady(){
+  try{if(ysdk&&ysdk.features&&ysdk.features.LoadingAPI&&ysdk.features.LoadingAPI.ready) ysdk.features.LoadingAPI.ready();}catch(e){}
+  try{if(pksdk&&pkReady&&pksdk.gameStarted) pksdk.gameStarted();}catch(e){}
+}
+function rvOK(){
+  if(ysdk) return true;
+  return !!(pksdk&&pksdk.ads&&pksdk.ads.rewarded&&pksdk.ads.rewarded.isSupported);
+}
+function fullAd(){
+  const t=Date.now();
+  if(t-lastFull<90000) return Promise.resolve(); // ★★★ кулдаун 90 сек
+  if(ysdk){
+    lastFull=t; setAdLock(true);
+    return new Promise(res=>{
+      let done=false; function fin(){if(!done){done=true;setAdLock(false);res();}}
+      setTimeout(fin,8000);
+      try{ysdk.adv.showFullscreenAdv({callbacks:{onClose:fin,onError:fin,offline:fin}});}catch(e){fin();}
+    });
+  }
+  if(pksdk&&pksdk.ads&&pksdk.ads.fullscreen&&pksdk.ads.fullscreen.isSupported){
+    lastFull=t;
+    return withTimeout(pksdk.ads.fullscreen.canShow(),2000).then(c=>{
+      if(!c) return null;
+      setAdLock(true);
+      return withTimeout(pksdk.ads.fullscreen.show(),8000).catch(()=>{}).then(()=>setAdLock(false));
+    }).catch(()=>setAdLock(false));
+  }
+  return Promise.resolve();
+}
+function rewardAd(cb){
+  if(rwB||adLock) return;
+  if(ysdk){
+    rwB=true; setAdLock(true);
+    let done=false; function fin(){if(!done){done=true;rwB=false;setAdLock(false);}}
+    setTimeout(fin,60000);
+    try{ysdk.adv.showRewardedVideo({callbacks:{onRewarded:()=>cb(),onClose:fin,onError:fin}});}catch(e){fin();}
+    return;
+  }
+  if(!(pksdk&&pksdk.ads&&pksdk.ads.rewarded&&pksdk.ads.rewarded.isSupported)){toast('Реклама недоступна');return;}
+  rwB=true; setAdLock(true);
+  withTimeout(pksdk.ads.rewarded.canShow(),2000).then(c=>{
+    if(!c){toast('Реклама сейчас недоступна');return null;}
+    return withTimeout(pksdk.ads.rewarded.show(),30000).then(r=>{
+      if(r&&r.reward===true) cb();
+      else toast('Досмотри ролик до конца');
+    });
+  }).catch(()=>toast('Реклама недоступна')).then(()=>{rwB=false;setAdLock(false);});
+}
+/* ★★★ Rewarded-действия ★★★ */
+function adContinue(){
+  if(!G||!G._lastOutcome||G._lastOutcome!=='lose') return;
+  rewardAd(()=>{
+    G.over=false; G.finished=false;
+    const d=decide(G,0);
+    applyAI(d);
+    toast('🔄 Раздача продолжена!');
+    hide('mOver');
+  });
+}
+function adDouble(){
+  if(!G||!G._lastOutcome||G._lastOutcome!=='win') return;
+  rewardAd(()=>{
+    const bonus=100+(N-2)*50;
+    coins+=bonus; saveMeta(); renderStats();
+    toast('✨ Монеты удвоены! +'+bonus);
+  });
+}
+function adCoins(){rewardAd(()=>{coins+=200;saveMeta();SND.coin();toast('+200 монет 🪙');renderStats();});}
+
 const el=id=>document.getElementById(id);
 let G=null,N=2,transfer=true,diff=1,speed=1,busy=false,autoOn=false,transferArm=false,SEL=null;
 let coins=500,W=0,L=0,M=0,ST=0,timers=[],turnT0=0,hintId=null,hintT=null,lastAct=Date.now();
+let hintUsedInBout=false; // ★★★
 const TEST=/[?&]test=1/.test(location.search);
 let errs=[];window.addEventListener('error',e=>errs.push(String(e.message)));
 try{coins=parseInt(localStorage.getItem('dk2_c'),10);if(isNaN(coins))coins=500;
@@ -824,7 +893,6 @@ diff=parseInt(localStorage.getItem('dk2_d'),10);if(isNaN(diff))diff=1;
 transfer=localStorage.getItem('dk2_t')!=='0';}catch(e){}
 function saveMeta(){try{localStorage.setItem('dk2_c',coins);localStorage.setItem('dk2_w',W);
 localStorage.setItem('dk2_l',L);localStorage.setItem('dk2_m',M);localStorage.setItem('dk2_s',ST);}catch(e){}}
-/* DOM */
 const SLOTS={};const SEATS=[];let tableEl=null;
 function buildSlots(){
  tableEl=el('table');tableEl.innerHTML='';
@@ -933,7 +1001,6 @@ function updateSeats(A){
  s.root.classList.toggle('out',!!G.players[p].out);
  }
 }
-/* HUD */
 function playerLegal(){
  const out={play:[],transfer:[]};
  if(!G||G.over||G.turn!==0)return out;
@@ -995,7 +1062,6 @@ function hide(id){el(id).classList.remove('on');}
 function schedule(fn,ms){const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);fn();},ms);timers.push(t);return t;}
 function clearTimers(){for(const t of timers)clearTimeout(t);timers=[];}
 function touch(){lastAct=Date.now();}
-/* действия */
 function onCard(id){
  if(!G||G.over||busy||adLock)return;
  SND.unlock();touch();
@@ -1036,18 +1102,30 @@ function actGive(){if(!G||busy||G.phase!=='taking'||G.turn!==0)return;
  touch();SND.take();if(resolveTake(G))after(420);}
 function armTransfer(){if(!canTransferNow(G))return;transferArm=!transferArm;SND.click();
  toast(transferArm?'Выбери карту того же достоинства для перевода':'Перевод отменён');layout();}
+/* ★★★ Подсказка: первая бесплатно, дальше за рекламу ★★★ */
 function actHint(){
  if(!G||G.over||G.turn!==0)return;SND.unlock();
+ if(hintUsedInBout){
+  rewardAd(()=>{
+   const d=decide(G,0);
+   if(d.t==='play'){hintId=d.id;SND.hint();layout();
+    if(hintT)clearTimeout(hintT);hintT=setTimeout(()=>{hintId=null;layout();},2400);}
+   else if(d.t==='take'){SND.err();toast('💡 Отбить нечем — бери');}
+   else if(d.t==='transfer'){SND.hint();toast('💡 Можно перевести!');}
+   else{SND.hint();toast('💡 Лучше пас / бито');}
+  });
+  return;
+ }
+ hintUsedInBout=true;
  const d=decide(G,0);
  if(d.t==='play'){hintId=d.id;SND.hint();layout();
- if(hintT)clearTimeout(hintT);hintT=setTimeout(()=>{hintId=null;layout();},2400);}
+  if(hintT)clearTimeout(hintT);hintT=setTimeout(()=>{hintId=null;layout();},2400);}
  else if(d.t==='take'){SND.err();toast('💡 Отбить нечем — бери');}
  else if(d.t==='transfer'){SND.hint();toast('💡 Можно перевести!');}
  else{SND.hint();toast('💡 Лучше пас / бито');}
 }
 function after(ms){busy=true;touch();layout();renderHUD();
  schedule(()=>{busy=false;if(G&&G.over){finishCheck();}pump();},ms*speed);}
-/* цикл */
 function resetTurnTimer(){turnT0=Date.now();}
 function pump(){
  if(!G)return;
@@ -1090,6 +1168,7 @@ function humanTimeout(){
  toast('⏱ Время вышло — трактирщик ходит за тебя');
  busy=true;schedule(()=>applyAI(d),300);
 }
+/* ★★★ Экран результата с rewarded-кнопками ★★★ */
 function finishCheck(){
  if(!G||!G.over||G.finished)return false;
  G.finished=true;clearTimers();busy=false;
@@ -1098,6 +1177,7 @@ function finishCheck(){
  if(humanOut&&G.last!==0)outcome='win';
  else if(G.last===0)outcome='lose';
  else outcome='mid';
+ G._lastOutcome=outcome; // ★★★ сохраняем для rewarded
  if(outcome==='win'){W++;ST++;coins+=100+(N-2)*50;SND.win();}
  else if(outcome==='lose'){L++;ST=0;coins=Math.max(0,coins-50);SND.lose();}
  else{M++;coins+=20;SND.bito();}
@@ -1105,19 +1185,27 @@ function finishCheck(){
  const t={win:['ПОБЕДА!','win','🏆 Ты вышел из карт первым.'],
  lose:['ТЫ ДУРАК','lose','🃏 Остался с картами на руках.'],
  mid:['НЕ ДУРАК','','🤝 Середина стола — тоже честь.']}[outcome];
+ /* ★★★ Rewarded-кнопки ★★★ */
+ const rwBtns = rvOK() ? `
+  ${outcome==='lose' ? '<button class="btn tr" onclick="adContinue()">🔄 ПРОДОЛЖИТЬ РАЗДАЧУ</button>' : ''}
+  ${outcome==='win' ? '<button class="btn give" onclick="adDouble()">×2 МОНЕТЫ</button>' : ''}
+ ` : '';
  el('overCard').innerHTML='<h2 class="'+t[1]+'">'+t[0]+'</h2>'+
  '<p class="line">'+t[2]+'</p>'+
  '<div class="statgrid"><div><i>ПОБЕД</i><b>'+W+'</b></div><div><i>ДУРАКОВ</i><b>'+L+'</b></div>'+
  '<div><i>СЕРИЯ</i><b>'+ST+'</b></div><div><i>МОНЕТ</i><b>'+coins+'</b></div></div>'+
  '<div class="dim">Дураком остался: '+(G.last>=0?FULL[G.last]:'никто, ничья')+' · боёв: '+G.bout+'</div>'+
+ rwBtns +
  '<div class="row2"><button class="btn bito" onclick="restart()">ЕЩЁ РАЗДАЧУ</button>'+
  '<button class="btn" onclick="toMenu()">В МЕНЮ</button></div>';
  schedule(()=>show('mOver'),700);
+ fullAd(); // ★★★ interstitial после каждой раздачи
  return true;
 }
-/* запуск */
+/* ★★★ Сброс флага подсказки при новой раздаче ★★★ */
 function startGame(){
- clearTimers();busy=false;SEL=null;transferArm=false;hintId=null;touch();
+ clearTimers();busy=false;SEL=null;transferArm=false;hintId=null;
+ hintUsedInBout=false; touch();
  G=newGame(N,transfer,null,diff);
  el('menu').classList.add('hide');
  layout();renderHUD();renderStats();
@@ -1139,7 +1227,6 @@ function toggleAuto(){autoOn=!autoOn;SND.click();toast(autoOn?'Автоигра 
  if(autoOn&&!busy&&G&&G.turn===0&&!G.over)pump();renderHUD();}
 function toggleSound(){SND.on=!SND.on;try{localStorage.setItem('dk2_snd',SND.on?'1':'0');}catch(e){}
  el('btnSnd').textContent=SND.on?'🔊':'🔇';if(SND.on){SND.unlock();SND.click();}}
-/* таймер + watchdog */
 setInterval(()=>{
  if(!G||G.over||adLock)return;
  if(!busy&&G.turn===0&&!autoOn){
@@ -1154,7 +1241,6 @@ setInterval(()=>{
  const idle=Date.now()-lastAct;
  if(idle>6000){busy=false;touch();pump();}
 },1500);
-/* тесты */
 function selfTests(){
  const R=[];let p=0,f=0;const ok=(n,c)=>{R.push({name:n,ok:!!c});c?p++:f++;};
  try{
@@ -1245,7 +1331,6 @@ function reportTests(){
  h+='<div style="margin-top:8px;color:#c9b79a">Ошибок runtime: '+errs.length+'</div>';
  const b=el('testrep');b.innerHTML=h;b.style.display='block';
 }
-/* ввод */
 let rzT=null;
 window.addEventListener('resize',()=>{if(rzT)clearTimeout(rzT);rzT=setTimeout(layout,120);});
 window.addEventListener('keydown',e=>{
@@ -1285,7 +1370,12 @@ function fatal(e){
  hideLoader();
  requestAnimationFrame(()=>requestAnimationFrame(hideLoader));
  setTimeout(hideLoader,300);setTimeout(hideLoader,1200);setTimeout(hideLoader,3000);
- loadSDK().then(()=>{ns();renderStats();});
+ /* ★★★ Загрузка SDK для обеих платформ ★★★ */
+ PLATFORM=detectPlatform();
+ const loads=[];
+ if(PLATFORM==='yandex') loads.push(loadYandex());
+ else if(PLATFORM==='pikabu') loads.push(loadPikabu());
+ Promise.all(loads).then(()=>{platformReady(); renderStats();});
  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{for(const k in FACE)delete FACE[k];if(G)layout();});}
  if(TEST)reportTests();
 })();
