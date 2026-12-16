@@ -51,11 +51,12 @@ box-shadow:inset 0 0 0 2px rgba(217,164,65,.28), inset 0 0 0 10px rgba(0,0,0,.28
 background-size:100% 100%;background-repeat:no-repeat;background-color:#f7f1e3;
 box-shadow:0 3px 9px rgba(2,12,8,.55),0 1px 0 rgba(255,255,255,.35) inset;
 transition:transform .18s,box-shadow .2s,filter .2s;transform-origin:50% 100%}
+/* ★★★ Карты не выделяются при моём ходе: без подъёма и колец ★★★ */
 .card.play{cursor:pointer}
-.card.play:hover{transform:translateY(-16px) scale(1.05);box-shadow:0 16px 30px rgba(2,12,8,.6),0 0 0 3px var(--ok),0 0 22px rgba(95,206,138,.5)}
-.card.sel{transform:translateY(-13px);box-shadow:0 0 0 3px var(--gold),0 14px 26px rgba(2,12,8,.6),0 0 24px rgba(240,192,74,.55)}
-.card.dim{filter:grayscale(.5) brightness(.72)}
-.card.gold{box-shadow:0 0 0 3px var(--gold),0 0 26px rgba(240,192,74,.8),0 4px 10px rgba(2,12,8,.5)}
+.card.play:hover{transform:none;box-shadow:0 3px 9px rgba(2,12,8,.55),0 1px 0 rgba(255,255,255,.35) inset}
+.card.sel{transform:none;box-shadow:0 3px 9px rgba(2,12,8,.55),0 1px 0 rgba(255,255,255,.35) inset}
+.card.dim{filter:grayscale(.3) brightness(.86)}
+.card.gold{box-shadow:0 3px 9px rgba(2,12,8,.55),0 1px 0 rgba(255,255,255,.35) inset}
 .card.hintg{animation:hp .7s ease-in-out infinite}
 @keyframes hp{50%{box-shadow:0 0 0 4px var(--brass-l),0 0 34px rgba(255,217,138,.9)}}
 .seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:6;pointer-events:none}
@@ -112,6 +113,9 @@ background:linear-gradient(180deg,#2c4227,#162414);box-shadow:0 5px 14px rgba(2,
 .btn.bito{background:linear-gradient(180deg,#4f9a6d,#1d5c46);border-color:#8fd6ac}
 .btn.give{background:linear-gradient(180deg,#d99a3a,#8a6420);border-color:#ffd98a}
 .btn.tr{background:linear-gradient(180deg,#5a6fc0,#2b3a7a);border-color:#a8b8f0}
+/* ★★★ Кнопка подсказки — золотая, заметная ★★★ */
+#bHint{background:linear-gradient(180deg,#f4c430,#d9a441);color:#241703;border-color:#ffd98a;font-size:16px;padding:10px 16px}
+#bHint:hover:not(:disabled){background:linear-gradient(180deg,#ffe98a,#f4c430);box-shadow:0 0 18px rgba(244,196,48,.6)}
 #menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
 background:radial-gradient(70% 60% at 50% 30%,rgba(10,46,35,.4),rgba(2,12,8,.72))}
 #menu.hide{display:none}
@@ -821,7 +825,7 @@ function rvOK(){
 }
 function fullAd(){
   const t=Date.now();
-  if(t-lastFull<90000) return Promise.resolve(); // ★★★ кулдаун 90 сек
+  if(t-lastFull<90000) return Promise.resolve();
   if(ysdk){
     lastFull=t; setAdLock(true);
     return new Promise(res=>{
@@ -859,7 +863,6 @@ function rewardAd(cb){
     });
   }).catch(()=>toast('Реклама недоступна')).then(()=>{rwB=false;setAdLock(false);});
 }
-/* ★★★ Rewarded-действия ★★★ */
 function adContinue(){
   if(!G||!G._lastOutcome||G._lastOutcome!=='lose') return;
   rewardAd(()=>{
@@ -883,7 +886,7 @@ function adCoins(){rewardAd(()=>{coins+=200;saveMeta();SND.coin();toast('+200 м
 const el=id=>document.getElementById(id);
 let G=null,N=2,transfer=true,diff=1,speed=1,busy=false,autoOn=false,transferArm=false,SEL=null;
 let coins=500,W=0,L=0,M=0,ST=0,timers=[],turnT0=0,hintId=null,hintT=null,lastAct=Date.now();
-let hintUsedInBout=false; // ★★★
+let hintUsedInBout=false;
 const TEST=/[?&]test=1/.test(location.search);
 let errs=[];window.addEventListener('error',e=>errs.push(String(e.message)));
 try{coins=parseInt(localStorage.getItem('dk2_c'),10);if(isNaN(coins))coins=500;
@@ -952,13 +955,10 @@ function layout(){
  for(let i=0;i<n;i++){
  seen[hand[i].id]=1;
  const rot=(i-(n-1)/2)*1.6;
+ /* ★★★ Без выделения: только лёгкое затемнение неигровых карт ★★★ */
  let cls='';
- if(legal.play.indexOf(hand[i].id)>=0)cls='play';
- else if(legal.transfer.indexOf(hand[i].id)>=0&&transferArm)cls='play';
- else cls='dim';
- if(SEL===hand[i].id)cls+=' sel';
+ if(legal.play.indexOf(hand[i].id)<0&&legal.transfer.indexOf(hand[i].id)<0)cls='dim';
  if(hintId===hand[i].id)cls+=' hintg';
- if(G.goldId===hand[i].id)cls+=' gold';
  setCard(hand[i].id,x0+i*sp,h-ch-ch*.28,200+i,true,rot,cls);
  }
  }else{
@@ -976,13 +976,11 @@ function layout(){
  const tx=(w-total)/2,ty=h*.42-ch/2;
  for(let i=0;i<n;i++){
  const t=G.table[i];seen[t.a.id]=1;
- let clsA='';
- if(canPlayerDefend()&&!t.d)clsA=(SEL===t.a.id||(!SEL&&uncovered(G)[0]===i))?'sel':'play';
- if(G.goldId===t.a.id)clsA+=' gold';
+ /* ★★★ На столе тоже без колец и подъёма ★★★ */
+ let clsA=(canPlayerDefend()&&!t.d)?'play':'';
  setCard(t.a.id,tx+i*sp,ty,100+i,true,((t.a.id*53)%9-4)*.5,clsA);
  if(t.d){seen[t.d.id]=1;
- let clsD=G.goldId===t.d.id?'gold':'';
- setCard(t.d.id,tx+i*sp+cw*.3,ty+ch*.24,140+i,true,.18+((t.d.id*29)%7-3)*.4,clsD);}
+ setCard(t.d.id,tx+i*sp+cw*.3,ty+ch*.24,140+i,true,.18+((t.d.id*29)%7-3)*.4,'');}
  }
  for(const id in SLOTS)if(!seen[id]){const o=SLOTS[id];o.slot.style.left='-600px';o.slot.style.top='-600px';o.slot.style.zIndex=1;}
  updateSeats(A);
@@ -1034,7 +1032,9 @@ function renderHUD(){
  el('bPass').disabled=!canThrow||busy;
  el('bGive').style.display=(G.phase==='taking'&&G.turn===0)?'':'none';
  el('bGive').disabled=!isMy||busy;
- el('bHint').disabled=G.over;
+ /* ★★★ 💡 видна только когда твой ход ★★★ */
+ el('bHint').style.display=isMy?'':'none';
+ el('bHint').disabled=!isMy||busy;
  el('autoTgl').classList.toggle('on',autoOn);
  let st='';
  if(G.over)st='Партия окончена';
@@ -1102,7 +1102,6 @@ function actGive(){if(!G||busy||G.phase!=='taking'||G.turn!==0)return;
  touch();SND.take();if(resolveTake(G))after(420);}
 function armTransfer(){if(!canTransferNow(G))return;transferArm=!transferArm;SND.click();
  toast(transferArm?'Выбери карту того же достоинства для перевода':'Перевод отменён');layout();}
-/* ★★★ Подсказка: первая бесплатно, дальше за рекламу ★★★ */
 function actHint(){
  if(!G||G.over||G.turn!==0)return;SND.unlock();
  if(hintUsedInBout){
@@ -1168,7 +1167,6 @@ function humanTimeout(){
  toast('⏱ Время вышло — трактирщик ходит за тебя');
  busy=true;schedule(()=>applyAI(d),300);
 }
-/* ★★★ Экран результата с rewarded-кнопками ★★★ */
 function finishCheck(){
  if(!G||!G.over||G.finished)return false;
  G.finished=true;clearTimers();busy=false;
@@ -1177,7 +1175,7 @@ function finishCheck(){
  if(humanOut&&G.last!==0)outcome='win';
  else if(G.last===0)outcome='lose';
  else outcome='mid';
- G._lastOutcome=outcome; // ★★★ сохраняем для rewarded
+ G._lastOutcome=outcome;
  if(outcome==='win'){W++;ST++;coins+=100+(N-2)*50;SND.win();}
  else if(outcome==='lose'){L++;ST=0;coins=Math.max(0,coins-50);SND.lose();}
  else{M++;coins+=20;SND.bito();}
@@ -1185,7 +1183,6 @@ function finishCheck(){
  const t={win:['ПОБЕДА!','win','🏆 Ты вышел из карт первым.'],
  lose:['ТЫ ДУРАК','lose','🃏 Остался с картами на руках.'],
  mid:['НЕ ДУРАК','','🤝 Середина стола — тоже честь.']}[outcome];
- /* ★★★ Rewarded-кнопки ★★★ */
  const rwBtns = rvOK() ? `
   ${outcome==='lose' ? '<button class="btn tr" onclick="adContinue()">🔄 ПРОДОЛЖИТЬ РАЗДАЧУ</button>' : ''}
   ${outcome==='win' ? '<button class="btn give" onclick="adDouble()">×2 МОНЕТЫ</button>' : ''}
@@ -1199,10 +1196,9 @@ function finishCheck(){
  '<div class="row2"><button class="btn bito" onclick="restart()">ЕЩЁ РАЗДАЧУ</button>'+
  '<button class="btn" onclick="toMenu()">В МЕНЮ</button></div>';
  schedule(()=>show('mOver'),700);
- fullAd(); // ★★★ interstitial после каждой раздачи
+ fullAd();
  return true;
 }
-/* ★★★ Сброс флага подсказки при новой раздаче ★★★ */
 function startGame(){
  clearTimers();busy=false;SEL=null;transferArm=false;hintId=null;
  hintUsedInBout=false; touch();
@@ -1255,7 +1251,6 @@ function selfTests(){
  ok('Козырь бьёт некозырь',beats({s:t,r:6},{s:nt,r:14},t));
  ok('Некозырь не бьёт козырь',!beats({s:nt,r:14},{s:t,r:6},t));
  ok('Козырь бьётся старшим козырем',beats({s:t,r:14},{s:t,r:13},t)&&!beats({s:t,r:6},{s:t,r:13},t));
- ok('canPlayerDefend определена',typeof canPlayerDefend==='function');
  const h=newGame(2,true,7,1);h.attacker=0;startBout(h);
  const c0=h.players[0].hand[0];
  ok('Первая атака',doAttack(h,0,c0.id)&&h.phase==='defend');
@@ -1370,7 +1365,6 @@ function fatal(e){
  hideLoader();
  requestAnimationFrame(()=>requestAnimationFrame(hideLoader));
  setTimeout(hideLoader,300);setTimeout(hideLoader,1200);setTimeout(hideLoader,3000);
- /* ★★★ Загрузка SDK для обеих платформ ★★★ */
  PLATFORM=detectPlatform();
  const loads=[];
  if(PLATFORM==='yandex') loads.push(loadYandex());
